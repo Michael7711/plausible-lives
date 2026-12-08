@@ -34,3 +34,7 @@ implementation will evolve as the research progresses.
 - `docs/learning-notes.md` - Technical concepts learned
 - `docs/experiment-log.md` - Experiments and observations
 - `experiments/workspec/` - WorkSpec experiments
+
+## Licence
+
+Original code and documentation by Michael Cheung are available under the [MIT licence](LICENSE). Third-party WorkSpec software, dependencies and external reference material retain their respective licences.
