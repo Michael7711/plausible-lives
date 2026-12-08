@@ -7,11 +7,12 @@ Yes: the deliberately broken version dispatches a box without packing it.
 ## Run it
 
 Use Node.js 18 or newer. The existing local dependency is WorkSpec **1.2.5**;
-its current starting-state format is **2.2**. These are different version numbers.
-No new libraries are required. Run from this directory:
+the fixture uses starting-state format **2.2**. These are different version numbers.
+From the repository root, install the locked dependency and run the checks:
 
 ```sh
 cd experiments/workspec/parcel-workflow
+npm ci
 npm test
 npm run validate:document
 npm run validate:valid

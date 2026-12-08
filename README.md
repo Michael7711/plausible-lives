@@ -1,40 +1,40 @@
 # Plausible Lives
 
-An experimental project exploring AI-assisted, constraint-based
-modelling of plausible human lives.
+Plausible Lives is an exploratory QLab research project at Queen's University
+Belfast. It studies how structured data, local language models and explicit
+constraints can represent fictional life scenarios and help compare their
+outcomes under stated assumptions.
 
-Developed through QLab at Queen's University Belfast.
+The parcel study uses WorkSpec to check what happens over time. The data-model
+and content-generation studies test which facts can be represented and whether
+model output meets the format and reference rules. A valid document can still
+be incomplete or implausible.
 
-## Research Direction
+## Read the experiments
 
-The project investigates whether AI can:
+- [WorkSpec parcel and repair studies](experiments/workspec/README.md)
+- [General data model](experiments/general-data/README.md)
+- [AI content generation](experiments/content-generation/README.md) and [trial results](experiments/content-generation/RESULTS.md)
+- [Research aims](docs/project-overview.md), [proposed architecture](docs/research-architecture.md) and [experiment log](docs/experiment-log.md)
 
-- Model the different things people might value in life.
-- Generate large amounts of structured information.
-- Construct different plausible life scenarios.
-- Express life constraints using structured data.
-- Identify and repair constraint violations.
-- Compare plausible lives and interpret their differences as choices.
+## Run the deterministic checks
 
-## Initial Research
+From the repository root with Node.js 18 or later:
 
-The first stage focuses on understanding the Universal Automation
-Wiki and its WorkSpec constraint-modelling system.
+```sh
+npm --prefix experiments/workspec/parcel-workflow ci
+node --test experiments/general-data/model.test.cjs \
+  experiments/content-generation/generation.test.cjs \
+  experiments/workspec/ollama-repair/repair.test.cjs
+npm --prefix experiments/workspec/parcel-workflow test
+```
 
-Reference: https://universalautomation.wiki/
-
-## Development
-
-This project is currently exploratory. The architecture and
-implementation will evolve as the research progresses.
-
-## Documentation
-
-- `docs/project-overview.md` - Project goals and research direction
-- `docs/learning-notes.md` - Technical concepts learned
-- `docs/experiment-log.md` - Experiments and observations
-- `experiments/workspec/` - WorkSpec experiments
+These checks use fixtures and the pinned WorkSpec command-line tool. The live
+generation and repair experiments use a separate local Ollama installation.
 
 ## Licence
 
-Original code and documentation by Michael Cheung are available under the [MIT licence](LICENSE). Third-party WorkSpec software, dependencies and external reference material retain their respective licences.
+Original code and documentation by Michael Cheung are available under the
+[MIT licence](LICENSE). WorkSpec 1.2.5 is installed separately. Its npm package
+declares AGPL-3.0 and links to the [Universal Automation Wiki source repository](https://github.com/JamieM0/uaw).
+Third-party software and reference material retain their own terms.

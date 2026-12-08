@@ -16,13 +16,12 @@ the parcel-specific code.
 | Research stage | Input → output | What would count as progress |
 | --- | --- | --- |
 | **2. General data structures** (implemented here) | Hand-written fictional examples → versioned entity/statement JSON → structure and reference report | Several unrelated domains can use the same format; deliberate shape and link errors are detected. Record cases the format cannot express. |
-| **3. AI-generated structured content** (proposed) | A versioned format and bounded prompts → candidate JSON plus prompt/model provenance and validation results | Start small with human-reviewed examples. Distinguish parse success, valid references, duplication and meaningful coverage. Only then test generating larger batches; keep counts for rejected as well as accepted candidates. |
+| **3. AI-generated structured content** ([initial trials](../experiments/content-generation/RESULTS.md)) | A versioned format and bounded prompts → candidate JSON plus prompt/model provenance and validation results | Start small with human-reviewed examples. Distinguish parse success, valid references, duplication and meaningful coverage. Only then test generating larger batches; keep counts for rejected as well as accepted candidates. |
 | **4. WorkSpec constraint integration** (proposed) | Validated data and an explicit mapping for one slice → WorkSpec starting state, Changes, optional Generator, and separately versioned rules → CLI diagnostics and state evidence | Demonstrate one mapped scenario with a known pass and a known failure. Record the mapping, unsupported data, seed and run horizon. Review generated rules separately before considering them for the baseline. |
 | **5. Exploring and comparing plausible lives** (proposed) | Alternative scenarios with recorded assumptions and rule versions → comparisons of outcomes, trade-offs and unresolved questions | Compare alternatives under shared assumptions where possible. Trace differences to a recorded option or changed condition, and label cases where the cause is unknown. Avoid a universal score or an assumed best life. |
 
 The numbering treats the earlier WorkSpec studies as the foundation and the
-current data experiment as Stage 2. The last three rows are design directions,
-not implemented interfaces or commitments.
+general data model as Stage 2. The Stage 3 trials cover a fixed set of fictional briefs and local model settings. Stages 4 and 5 describe the proposed interfaces in this research plan.
 
 ## Boundaries between the stages
 
